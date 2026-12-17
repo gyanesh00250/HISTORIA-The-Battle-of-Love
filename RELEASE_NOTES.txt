@@ -1,0 +1,22 @@
+Two rings of the palace bell used to mean “I’m here.” Now Historia has to find out why Jalaal has gone silent.
+
+This is my first Android playtest of **HISTORIA — The Battle of Love**. I’d love to know which moment made you want to keep playing and where the game lost you.
+
+### Download
+Under **Assets**, choose **HISTORIA_1.0.apk** for Android 8.0 or later. Play in landscape with an up-to-date Android System WebView. Start with **New Game** and an empty slot. Saves are local, so uninstalling may erase them.
+
+### In this build
+- Eight story chapters, eight bosses and 16 optional quests
+- Sword combat, shielding, magic and four elemental charms
+- Moving platforms, timed traps and puzzle gates
+- Equipment shops, breakable armour and limited healing potions
+- Four save slots, optional voices and left-handed controls
+
+### What I’m testing
+Please report confusing objectives, missed touches, crashes, audio problems and save issues. Include your phone model, Android version, chapter, room and steps to reproduce the problem. Some locations share layouts. Performance on different devices is still being tested.
+
+### For developers
+Use **HISTORIA_1.0_Source.zip** for the full project. GitHub’s automatic source archives only include the Code tab files. See README.md for permissions.
+
+**APK SHA-256**
+`ee262d1ddaed8b1ba3b0cec5295c9bf8b0a8067147a76d85df9f39f84087bd59`

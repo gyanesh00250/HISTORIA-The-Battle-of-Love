@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Historia • The Battle of Love</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#070819;color:#fff2db;overflow:hidden;font:clamp(14px,3.7vh,26px)/1.42 Georgia,serif}
+canvas,#ui,#panel,#rotate{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}button{cursor:pointer;font:bold .94em Georgia;color:#ffedc1;background:linear-gradient(#312840,#141323);border:1px solid #c5a16a;box-shadow:inset 0 0 0 3px #0d0b1c66,0 4px 10px #03010daa;padding:.73em 1.24em;border-radius:6px;min-height:38px}
+button:active{filter:brightness(1.55);scale:.94}button:disabled{opacity:.45}
+#panel{display:grid;place-items:center;touch-action:pan-y;background:#0406189c}
+article{display:flex;align-items:center;width:min(157vh,90vw);padding:3vh 5vh;gap:4vh;background:radial-gradient(ellipse at top,#29243f,#0e0d20 78%);border:1px solid #dcb675;outline:1px solid #dcb67588;outline-offset:5px;box-shadow:0 10px 60px #050413}
+section{flex:1;max-height:83vh;overflow:auto;padding:2vh;touch-action:pan-y}
+article img{width:28%;height:60vh;object-fit:contain;filter:drop-shadow(0 8px 18px #080618)}
+small{font:bold .75em Arial,sans-serif;letter-spacing:.16em;color:#efc083;text-transform:uppercase}
+h1{font-size:2.14em;line-height:1.08;margin:.32em 0;color:#ffe6ae}
+footer{display:flex;flex-wrap:wrap;gap:2vh;margin:4vh 0 1vh}
+footer button:first-child:not(:disabled),#options button:first-child,#interact{background:linear-gradient(#ab3c4d,#641c38);color:#fff2cf}
+.archive footer{display:grid;grid-template-columns:1fr 1fr}
+.archive button{text-align:left;padding:2vh 3vh;font:3.2vh Georgia}
+.archive strong{display:block;font-size:4.3vh;margin:.2em 0}
+.archive button:last-child{text-align:center}
+
+#ui button,.canvasUI button{position:absolute;min-height:0;margin:0;padding:0;border:0;background:none;color:transparent;box-shadow:none;opacity:0;touch-action:none}
+#ui button:focus-visible,.canvasUI button:focus-visible{opacity:1;outline:2px solid gold;font-size:0}
+#ui button:active,.canvasUI button:active{scale:1}
+#panel.canvasUI{display:block;background:none;touch-action:none}
+#panel.cinema{display:block;background:linear-gradient(transparent 58%,#09071ef7 86%);border-block:2vh solid #090615}
+.cinema button{position:absolute;right:3vw;border-radius:8px;background:#150f22da;min-height:12vh}
+#skip{top:4vh}#advance{bottom:5vh}
+#line{position:absolute;left:6%;bottom:1vh;width:72%;height:28vh;text-shadow:0 2px 5px black;font-size:4.3vh}
+#line p{margin:.22em 0;line-height:1.22}
+#panel.speech{align-items:end;background:linear-gradient(transparent 18%,#050514c9)}
+.speech article{margin-bottom:5vh;width:min(182vh,91vw);padding:2vh 4vh;gap:3vh;outline:none;border:1px solid #dcad71;border-radius:14px;background:linear-gradient(115deg,#101731f5,#1b122cf5)}
+.speech section{padding:1vh 0}.speech img{width:20%;height:40vh}.speech small{display:none}
+.speech h1{font:bold 5.5vh Georgia;color:#ffdf97;margin:0 0 1vh}
+.speech section div{min-height:15vh;font:4.3vh/1.3 Arial,sans-serif}
+.speech footer{margin-top:1vh}
+footer button{min-height:max(42px,11vh);touch-action:manipulation}
+#warning{position:fixed;bottom:0;background:maroon}#rotate{display:none}
+@media(orientation:portrait){#rotate{display:grid;place-items:center;background:#130e25}}
+input{user-select:text;font:inherit;background:#101126;color:#fff4cf;border:1px solid #c29655;padding:.5em;width:90%}footer button,.cinema button{display:flex;align-items:center;justify-content:center;gap:1.5vh;border:0!important;padding:0;min-width:15vh;box-shadow:none;background:none!important}
+footer button i,.cinema button i{font:bold 4vh Arial,sans-serif;display:grid;place-items:center;background:linear-gradient(#384260,#1e1b35);border:1px solid #eecd93;box-shadow:inset 0 0 0 3px #0e102a55;width:15vh;height:13vh;border-radius:2.7vh;color:#ffdf9e}
+footer button:first-child i,#advance i{background:linear-gradient(#c8455f,#7b1936)}
+footer svg,.cinema svg{width:61%;height:61%}footer button.caption{font:600 3.6vh Arial,sans-serif;color:#fff4dc}footer{column-gap:3vh}
+footer .caption i{width:10vh;height:10vh}
+#skip i{width:11vh;height:10vh}
+#ui button,.canvasUI button{touch-action:none}
+#panel:not(.canvasUI):not(.cinema) article{outline:none;border:none;background:linear-gradient(117deg,#233556f7,#19182ffb 48%,#100d23fa);box-shadow:0 3vh 9vh #020317ba;clip-path:polygon(4vh 0,100% 0,100% calc(100% - 4vh),calc(100% - 4vh) 100%,0 100%,0 4vh);padding:2.2vh 4vh}
+#panel article small{font-size:0;color:#f8c875;float:left;margin-right:2vh}
+#panel small svg{width:6vh;height:6vh}
+#panel article h1{font:700 5vh/1.2 Georgia;margin:0 0 2vh;color:#ffdfa3}
+#panel article section>div{clear:both;font:500 3.9vh/1.36 Arial,sans-serif;color:#faf6ea}
+#panel.seal article{width:min(125vh,85vw);text-align:center}
+#panel.seal small{display:block;float:none;margin:0 auto 1vh}
+#panel.seal footer{justify-content:center}
+#panel article footer{margin:2vh 0 .5vh;gap:1.7vh}
+#panel article footer button i{clip-path:polygon(15% 0,100% 0,100% 82%,85% 100%,0 100%,0 18%);border-radius:0}
+#panel article footer button.caption{font:600 3.3vh Arial,sans-serif;background:#323456;border-radius:1vh;padding-right:2vh}
+#panel article img{height:51vh;width:23%}
+#panel.speech article img{height:37vh;width:18%}
+#panel .speech12{position:absolute;left:3vh;top:3vh;height:14vh;width:15vh;padding:2.6vh;border:1px solid #edcd9d;background:#112238e0;clip-path:polygon(14% 0,100% 0,100% 84%,86% 100%,0 100%,0 16%);touch-action:manipulation}
+#panel .speech12 svg{width:100%;height:100%}
+#panel article img.prize12{width:17%;height:25vh;animation:float12 1.6s ease-in-out infinite;filter:drop-shadow(0 0 3vh #f6ce8b7d)}
+#panel article img.prize12+img{display:none}
+@keyframes float12{50%{transform:translateY(-2vh) rotate(7deg)}}
+</style>
+<canvas id="gameCanvas"></canvas><div id="ui" hidden><button id="map10" data-k="atlas" aria-label="Map"></button><button id="m" data-k="m" aria-label="Select magic"></button><button id="a" data-k="a" aria-label="Left"></button><button id="d" data-k="d" aria-label="Right"></button><button id="w" data-k="w" aria-label="Jump"></button><button id="j" data-k="j" aria-label="Sword"></button><button id="l" data-k="l" aria-label="Shield"></button><button id="k" data-k="k" aria-label="Blast"></button><button id="h" data-k="h" aria-label="Potion"></button><button id="interact" data-k="e" aria-label="Interact"></button><button id="q" data-k="q" aria-label="Journal"></button><button id="escape" data-k="escape" aria-label="Pause"></button></div><div id="panel"></div><div id="warning" hidden>Storage unavailable. Keep this tab open.</div><div id="rotate">Rotate to landscape</div><script src="src/sounds.js"></script><script src="src/voices.js"></script><script src="src/main.js"></script></html>
